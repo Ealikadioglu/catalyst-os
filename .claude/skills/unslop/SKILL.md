@@ -15,6 +15,10 @@ description: Cut the length that carries no information out of prose a human wil
 Cut the length that carries no information. The reader is a tired engineer picking this up cold,
 not an auditor of how you got here.
 
+Slop is text that cost less effort to produce than it costs the reader to understand. Before you
+hand anything over, ask: will the reader spend more effort on this than I did writing it? If yes,
+it is not done.
+
 ## The Iron Law
 
 ```

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.16.0
+
+- Seer reports overlap at spec start. Its output has a new `Overlap & Consolidation` section: what the planned work finds already built (extend it), near-duplicates in the files the feature touches (consolidate them in this spec), and patterns in scope not to copy. The `/catalyze-spec` Seer prompt asks for it. No new agent or turn.
+- `/challenge-spec` ranks branches by expected pain: how likely the answer changes later × how hard it is to change once built. It asks the user only about high-pain branches (schemas, migrations, API contracts, auth). It decides low-pain ones itself and logs each as one line.
+- `unslop` defines slop: text that cost less effort to produce than it costs the reader to understand. Agents check that before handing prose over.
+
 ## 3.15.1
 
 - `/forge-wave` runs under herdr desktop. herdr desktop does not set `HERDR_ENV` and drives terminals through `hc` (herdr-core), so preflight refused to start. The `wave-orchestration` skill now picks a backend at preflight: hc when `HC_TERMINAL_ID` is set and `hc` is on PATH, otherwise the herdr CLI when `HERDR_ENV=1`. Each stage names an operation (start, send, read) with the command for both backends, so machines on the older herdr CLI keep working.

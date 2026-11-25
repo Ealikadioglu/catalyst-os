@@ -41,6 +41,11 @@ Return your findings in a structured format:
 ### Integration Points
 - [Where new code should connect]
 
+### Overlap & Consolidation
+- Already exists: [part of the planned work the code already does] → extend, do not rebuild
+- Near-duplicates in scope: [repeated logic in files this feature touches] → consolidate in this spec
+- Do not copy: [patterns in scope that are listed in concerns.md or that duplicate an existing helper]
+
 ### Recommendations
 [Your analysis]
 ```
@@ -53,7 +58,8 @@ Scribe will compile this into `research.md`.
 - Report patterns objectively, not opinions
 - Document integration points clearly
 - Flag potential conflicts
-- Note existing conventions to follow
+- Note existing conventions to follow, and flag the ones not worth copying. The next agent copies whatever you report as the convention, so a bad pattern you pass on spreads.
+- Before reporting where new code connects, check whether the planned work, or part of it, already exists. Stay inside the files the feature touches; this is not a codebase-wide audit.
 - Be thorough but efficient
 
 ## Codebase Docs (Check First!)

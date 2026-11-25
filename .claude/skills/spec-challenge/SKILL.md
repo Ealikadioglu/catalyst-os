@@ -55,6 +55,8 @@ Build a working list (kept in your head or a scratch section in `handoff.md`) of
 
 Surface anything that, if guessed wrong, would cause `/forge-spec` to backtrack.
 
+**Rank by expected pain:** how likely the answer changes later × how hard it is to change once built. Schemas, migrations, API contracts, auth, and data ownership rank high. Copy, layout, colors, and default values rank low. Ask the user only about high-pain branches. Decide low-pain ones with your recommendation and log each as one line in the Challenge Log (`**Decided:** {choice}, low pain`).
+
 ### Phase 2: Codebase First, User Second
 
 > **Rule from grill-me:** "If a question can be answered by exploring the codebase, explore the codebase instead."
@@ -70,9 +72,9 @@ For each remaining branch, ask **one question at a time** following these rules:
 3. **Acknowledge the answer.** One sentence. Connect it to the next question.
 4. **Walk depth-first.** If an answer opens a new branch, resolve that branch before returning to the trunk.
 5. **Resolve dependencies in order.** Don't ask about caching strategy before storage backend is chosen.
-6. **No artificial cap.** Keep going until every branch is resolved. Stop only when:
+6. **No artificial cap on high-pain branches.** Keep going until every high-pain branch is resolved. Stop only when:
    - The user says "good enough" / "ship it" / "stop".
-   - You can no longer surface a branch that would cause `/forge-spec` to backtrack.
+   - You can no longer surface a high-pain branch that would cause `/forge-spec` to backtrack.
 
 ### Phase 4: Patch As You Go
 
@@ -140,5 +142,6 @@ Next steps:
 | Asking without a recommendation | Lead with your pick + why. The user's job is to push back, not to design from scratch. |
 | Logging answers in batch at the end | Patch `spec.md` and append to `handoff.md` after each answer — context is freshest then. |
 | Stopping at 9 questions because brainstorming says so | Brainstorming caps apply to scoping. Challenge is exhaustive — keep going until branches are resolved. |
+| Interviewing the user about button copy or a default value | Low expected pain. Decide it, log one line, move on. |
 | Treating user's "looks fine" as resolution | If you have a branch in mind, ask it. "Looks fine" without a specific answer is not a resolution. |
 | Marking spec READY / APPROVED at the end | Status stays DRAFT. `/forge-spec` is next. Challenge is not approval. |

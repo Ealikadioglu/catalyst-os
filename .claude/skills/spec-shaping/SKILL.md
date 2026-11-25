@@ -144,8 +144,10 @@ Spawn in parallel, and put the shape in the prompt:
 ```
 Seer: "Analyze the codebase for [feature]. Return findings in your response;
 write no file. Each finding: one claim, one `file:line`, one line on what it
-changes for the spec. Report the integration points and the patterns this
-feature must follow. Skip anything the spec will not act on."
+changes for the spec. Report the integration points, the patterns this
+feature must follow, and the overlap: what already exists, near-duplicates in
+the files this feature touches, and patterns not to copy. Skip anything the
+spec will not act on."
 
 Scout: "Research [specific question] for [feature]. Return findings in your
 response; write no file. Each finding: one claim, one URL to a primary source
