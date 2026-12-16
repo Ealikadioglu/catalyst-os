@@ -397,6 +397,11 @@ async function install() {
     console.log(`  ${green}✓${reset} Installed .catalyst/bin/board.js (board + dashboard generator)`);
   }
 
+  // Framework-owned runtime: maps a diff and renders PR walkthroughs.
+  if (copyFileWithRewrite(path.join(src, '.catalyst/bin/walkthrough.js'), path.join(cwd, '.catalyst/bin/walkthrough.js'))) {
+    console.log(`  ${green}✓${reset} Installed .catalyst/bin/walkthrough.js (PR walkthrough renderer)`);
+  }
+
   // Framework-owned: the installed version, rewritten on every (re)install.
   fs.mkdirSync(path.join(cwd, '.catalyst/bin'), { recursive: true });
   fs.writeFileSync(path.join(cwd, '.catalyst/bin/VERSION'), `${pkg.version}\n`);

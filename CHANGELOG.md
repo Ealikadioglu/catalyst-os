@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.17.0
+
+- `/seal-spec` writes the PR description as a walkthrough instead of a summary with TDD stats and file counts. It opens with what the change does and which section to read when short on time, shows Before/Now behaviour, draws how the parts connect (by default from 150 added source lines), then explains the code in reading order with tests last. Each section embeds only the lines it explains and says what the reviewer has to judge. The rules are in the new `pr-walkthrough` skill, which also works on any existing PR or branch. No new agent.
+- New `.catalyst/bin/walkthrough.js`. `map` lists a diff's files by kind, so the writer reads the source that matters and not the whole diff. `render` turns `[[path:10-40]]` into permalinks that GitHub shows as code, rejects wrong paths and line ranges, and appends every changed file the text does not mention.
+- After a fix is pushed, the description is updated: `render` fails on a link whose file changed since. The `/forge-wave` fix prompt asks for this.
+
 ## 3.16.0
 
 - Seer reports overlap at spec start. Its output has a new `Overlap & Consolidation` section: what the planned work finds already built (extend it), near-duplicates in the files the feature touches (consolidate them in this spec), and patterns in scope not to copy. The `/catalyze-spec` Seer prompt asks for it. No new agent or turn.

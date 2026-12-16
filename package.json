@@ -1,10 +1,10 @@
 {
   "name": "catalyst-os",
-  "version": "3.16.0",
+  "version": "3.17.0",
   "scripts": {
     "postinstall": "node .catalyst/bin/install.js",
     "validate": "node .catalyst/bin/validate-artifacts.js",
-    "test": "node .catalyst/bin/board.test.js && node .catalyst/bin/validate-artifacts.js"
+    "test": "node .catalyst/bin/board.test.js && node .catalyst/bin/walkthrough.test.js && node .catalyst/bin/validate-artifacts.js"
   },
   "description": "AI-native spec-driven development framework for Claude Code, Pi, and Codex",
   "bin": {

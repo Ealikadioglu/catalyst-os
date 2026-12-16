@@ -16,6 +16,7 @@ Final verification, git commit, spec archival, self-documentation (propagate lea
 
 - `verification-before-completion` — Final TDD compliance check
 - `agent-delegation` — Scribe delegation for library extraction
+- `pr-walkthrough` — the PR description
 
 ## Autopilot
 
@@ -88,11 +89,12 @@ Update spec.md status to COMPLETE.
 
 1. Read `git.development_branch` from `.catalyst/main/project-config.yaml` (e.g., `development`, `staging`). In an autopilot run (`handoff.md` has `**Mode:** AUTOPILOT`), use `autopilot.branch` instead when it is set
 2. Push the feature branch: `git push -u origin {branch-name}`
-3. **Immediately** create a PR targeting the development branch — do not wait for user input:
+3. **Immediately** write the PR description with the `pr-walkthrough` skill: draft it, then render it with `walkthrough.js` against `origin/{development_branch}`. The spec now lives under the completed path. Multi-repo: one walkthrough per repo, each linking the PR that must merge before it
+4. Create the PR targeting the development branch — do not wait for user input:
    ```
-   gh pr create --base {development_branch} --title "feat({scope}): {spec title}" --body "..."
+   gh pr create --base {development_branch} --title "feat({scope}): {spec title}" --body-file {rendered body}
    ```
-4. Include spec summary, TDD stats, and file change counts in the PR body
+   If `walkthrough.js` is missing or cannot run, write the same walkthrough with plain `path:line` references and create the PR anyway. A description never blocks the PR
 5. Capture the returned PR URL for the final output
 
 **Do not ask** "should I create a PR?" or "ready to push?" — the user already invoked `/seal-spec`, which is the explicit authorization for the full push + PR flow. Only pause if a command fails or the working tree is in an unexpected state.

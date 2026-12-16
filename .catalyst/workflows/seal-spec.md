@@ -318,13 +318,10 @@ Note: Git commits are made during /forge-spec (RED FLAG and GREEN FLAG commits).
 │     $ gh pr create \                                            │
 │         --base {development_branch} \                           │
 │         --title "feat({scope}): {spec title}" \                 │
-│         --body "## Summary\n..."                                │
+│         --body-file {rendered walkthrough}                      │
 │                                                                 │
-│     PR body should include:                                     │
-│     - Spec summary (from spec.md)                               │
-│     - TDD stats (red/green commits)                             │
-│     - File change counts                                        │
-│     - Link to spec slug                                         │
+│     The body is a guided walkthrough: skill `pr-walkthrough`,   │
+│     rendered by .catalyst/bin/walkthrough.js                    │
 │                                                                 │
 │  4. Report PR URL in output                                     │
 │                                                                 │

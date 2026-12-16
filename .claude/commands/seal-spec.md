@@ -17,7 +17,7 @@ Commit, archive, and propagate learnings from a **fully built and audited** impl
 
 **Invoke skill:** `spec-approval`
 
-**Process skills used:** `verification-before-completion`, `agent-delegation`
+**Process skills used:** `verification-before-completion`, `agent-delegation`, `pr-walkthrough`
 
 ---
 
@@ -27,7 +27,7 @@ Commit, archive, and propagate learnings from a **fully built and audited** impl
 
 > commit → archive → push → **create PR** → self-document
 
-Do **not** stop and ask for confirmation between phases. In particular, after `git push` succeeds, immediately run `gh pr create` in the same turn. The only valid reasons to halt are:
+Do **not** stop and ask for confirmation between phases. In particular, after `git push` succeeds, write the walkthrough and run `gh pr create` in the same turn. The only valid reasons to halt are:
 
 - A hard gate from Phase 1 fails (TDD missing, validation not passed, handoff missing)
 - A `git` or `gh` command returns an error

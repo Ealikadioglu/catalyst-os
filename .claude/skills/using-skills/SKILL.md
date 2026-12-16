@@ -43,6 +43,7 @@ Skills tell you HOW. User instructions tell you WHAT.
 | **workspace-detection** | `.claude/skills/workspace-detection/SKILL.md` | Initializing a project — detect single_repo, monorepo, or multirepo |
 | **autopilot** | `.claude/skills/autopilot/SKILL.md` | `/forge-spec-worktree`, `/catalyze-spec --from`, or any unattended run — decide with "recommended", log, never stop to ask |
 | **unslop** | `.claude/skills/unslop/SKILL.md` | Writing any artifact a human reads — spec, research, handoff, validation, journal, commit, PR, your reply |
+| **pr-walkthrough** | `.claude/skills/pr-walkthrough/SKILL.md` | Opening a PR, pushing fixes to one, or explaining a PR or branch |
 
 ### Orchestration Skills (workflow-specific)
 

@@ -61,6 +61,7 @@ Then run `/catalyze-project` to initialize — this detects your workspace type,
 │   ├── workspace-detection/
 │   ├── autopilot/
 │   ├── unslop/
+│   ├── pr-walkthrough/
 │   ├── meet-spec/
 │   ├── spec-shaping/
 │   ├── spec-challenge/
@@ -122,6 +123,7 @@ Without this, skills are optional documentation. With it, they're mandatory proc
 | `workspace-detection` | Detect single_repo, monorepo, or multirepo structure |
 | `autopilot` | Unattended runs decide with the recommended option and log it |
 | `unslop` | Cut the length that carries no information from every artifact |
+| `pr-walkthrough` | PR descriptions that walk a reviewer through the change in reading order |
 
 ### Orchestration Skills (workflow-specific)
 
@@ -238,7 +240,7 @@ Guardians (Quality)
 | `/forge-wave <id>` | **Unattended** run of a whole roadmap wave, spec by spec, in a builder agent via hc or herdr | Merged PRs + morning report |
 | `/primer-spec @slug` | Restore context (new conversation) | Brief status summary |
 | `/audit-spec @slug` | Quality checks | validation.md, handoff.md |
-| `/seal-spec @slug` | Finalize | Commit + Archive |
+| `/seal-spec @slug` | Finalize | Commit + archive + PR with a guided walkthrough |
 | `/archive-spec @slug` | Lightweight archive | Archive (no git ceremony) |
 | `/sync-project` | Batch sync spec statuses + foundation drift | Sync report + archives + foundation doc updates |
 | `/discard-spec @slug "reason"` | Discard implementation | Status: REJECTED |

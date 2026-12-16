@@ -168,7 +168,7 @@ Give the review to a subagent so the diff stays out of your context; only the ve
 **send** to `$P`:
 
 ```
-Fix PR #<n> in <repo>: apply every review comment, push to the same branch.
+Fix PR #<n> in <repo>: apply every review comment, push to the same branch, then update the PR description (skill pr-walkthrough, "After another push").
 ```
 
 At most **two** fix rounds. Still NO-GO: fix it yourself if it is a few lines, otherwise `halted`.
